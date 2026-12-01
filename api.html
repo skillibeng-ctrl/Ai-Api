@@ -3,342 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DataFlow AI — API Documentation</title>
+  <title>DataFlow AI | API Documentation</title>
+  <meta name="description" content="One API for GPT, Claude, Gemini and Llama. Quickstart, authentication, endpoints, errors, rate limits and a cost calculator." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="api.css" />
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <div class="stars-container" id="stars-container" aria-hidden="true"></div>
 
   <nav>
     <a class="brand" href="/home.html" aria-label="DataFlow AI home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
-        <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
-        <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
-        <path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/>
-        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/>
-        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"/>
-        <path d="M19.938 10.5a4 4 0 0 1 .585.396"/>
-        <path d="M6 18a4 4 0 0 1-1.967-.516"/>
-        <path d="M19.967 17.484A4 4 0 0 1 18 18"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>
       <span>DataFlow AI</span>
     </a>
-
     <ul class="nav-link" id="navLinks">
       <li><a href="/home.html">Home</a></li>
       <li><a href="/demo.html">Demo</a></li>
       <li><a href="/api.html" class="active">AI APIs</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul>
-
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <div></div><div></div><div></div>
-    </button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><div></div><div></div><div></div></button>
   </nav>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
-      <h1>Complete AI API Ecosystem</h1>
-      <p>Access the world's most advanced AI models and APIs through a single, unified platform. From language models to computer vision, speech recognition to specialized industry APIs.</p>
+      <a id="status-pill" class="status-pill" hidden target="_blank" rel="noopener"><i></i><span></span></a>
+      <h1>One API for every leading AI model</h1>
+      <p>Call GPT, Claude, Gemini and Llama through a single endpoint, one key and one bill. Start with a request in under two minutes.</p>
       <div class="hero-actions">
-        <a href="#apis" class="btn btn-primary">Explore APIs</a>
-        <a href="#docs" class="btn btn-secondary">View Documentation</a>
+        <a href="#quickstart" class="btn btn-primary">Get started</a>
+        <a href="#playground" class="btn btn-secondary">Try the playground</a>
       </div>
     </section>
 
-    <!-- MODEL CARDS -->
-    <section class="apis" id="apis">
-      <header class="section-header">
-        <h2>Leading Language Models</h2>
-        <p>Access the most advanced language models from top AI research labs</p>
-      </header>
+    <div class="docs">
+      <aside class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#auth">Authentication</a>
+        <a href="#models">Models</a>
+        <a href="#playground">Playground</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#errors">Errors</a>
+        <a href="#limits">Rate limits</a>
+        <a href="#pricing">Cost calculator</a>
+        <a href="#demos">Browser demos</a>
+        <a href="#faq">FAQ</a>
+      </aside>
 
-      <div class="cards">
-        <!-- OpenAI -->
-        <article class="card">
-          <span class="badge">Most Popular</span>
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
-              <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
-              <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
-            </svg>
-          </div>
-          <div class="card-title">
-            <h3>OpenAI GPT-4 Turbo</h3>
-            <a href="#" class="provider">openai</a>
-          </div>
-          <p class="card-desc">Most advanced language model for complex reasoning, coding, and analysis.</p>
+      <div class="content" id="content">
 
-          <div class="stats">
-            <div><strong>96%</strong><span>Accuracy</span></div>
-            <div><strong>Fast</strong><span>Speed</span></div>
-            <div><strong>$0.01</strong><span>Per 1K tokens</span></div>
-          </div>
-
-          <ul class="features-list">
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Text Generation</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Code Completion</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Data Analysis</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Creative Writing</li>
-          </ul>
-
-          <a href="/demo.html" class="btn-try">
-            <span>Try GPT-4 Turbo</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </article>
-
-        <!-- Claude -->
-        <article class="card">
-          <span class="badge">Best Reasoning</span>
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <div class="card-title">
-            <h3>Claude 3 Opus</h3>
-            <a href="#" class="provider">Anthropic</a>
-          </div>
-          <p class="card-desc">Highly capable model with strong reasoning and safety features.</p>
-
-          <div class="stats">
-            <div><strong>96%</strong><span>Accuracy</span></div>
-            <div><strong>Fast</strong><span>Speed</span></div>
-            <div><strong>$0.01</strong><span>Per 1K tokens</span></div>
-          </div>
-
-          <ul class="features-list">
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Complex reasoning</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Document analysis</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Creative tasks</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Code review</li>
-          </ul>
-
-          <a href="/demo.html" class="btn-try">
-            <span>Try Claude 3 Opus</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </article>
-
-        <!-- Gemini -->
-        <article class="card">
-          <span class="badge">Multimodal</span>
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
-              <path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>
-            </svg>
-          </div>
-          <div class="card-title">
-            <h3>Google Gemini Pro</h3>
-            <a href="#" class="provider">Google</a>
-          </div>
-          <p class="card-desc">Multimodal AI with strong performance across text, image, and code.</p>
-
-          <div class="stats">
-            <div><strong>96%</strong><span>Accuracy</span></div>
-            <div><strong>Fast</strong><span>Speed</span></div>
-            <div><strong>$0.01</strong><span>Per 1K tokens</span></div>
-          </div>
-
-          <ul class="features-list">
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Multimodal processing</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Code generation</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mathematical reasoning</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Image understanding</li>
-          </ul>
-
-          <a href="/demo.html" class="btn-try">
-            <span>Try Gemini Pro</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </article>
-
-        <!-- Llama -->
-        <article class="card">
-          <span class="badge">Open Source</span>
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
-          </div>
-          <div class="card-title">
-            <h3>Meta Llama 3</h3>
-            <a href="#" class="provider">Meta</a>
-          </div>
-          <p class="card-desc">Open-source model with excellent performance and customization options.</p>
-
-          <div class="stats">
-            <div><strong>96%</strong><span>Accuracy</span></div>
-            <div><strong>Fast</strong><span>Speed</span></div>
-            <div><strong>$0.01</strong><span>Per 1K tokens</span></div>
-          </div>
-
-          <ul class="features-list">
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Text generation</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Conversation</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Summarization</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Custom fine-tuning</li>
-          </ul>
-
-          <a href="/demo.html" class="btn-try">
-            <span>Try Meta Llama 3</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <!-- SPECIALIZED DEMOS -->
-    <section class="specialized">
-      <header class="section-header">
-        <h2>Specialized AI Categories</h2>
-        <p>Explore AI capabilities across different domains and use cases</p>
-      </header>
-
-      <div class="demo-grid">
-        <!-- Speech Recognition -->
-        <div class="demo-card" id="speech-recognition">
-          <h3>Speech Color Changer</h3>
-          <p>Click the button and say a color to change the preview panel below.</p>
-          <button id="start-btn" class="btn btn-primary" type="button">🎤 Start Listening</button>
-          <div class="hints" id="hints"></div>
-          <div class="color-preview" id="color-preview">
-            <span class="preview-label">Color preview</span>
-          </div>
-          <p class="output" id="recognition-output">Press the button to begin…</p>
-        </div>
-
-        <!-- Speech Synthesis -->
-        <div class="demo-card" id="speech-synthesis">
-          <h3>Speech Synthesizer</h3>
-          <p>Enter some text and press Play to hear it aloud.</p>
-          <form id="tts-form">
-            <div class="form-field">
-              <label for="tts-input">Text to speak</label>
-              <input type="text" id="tts-input" placeholder="Type something here…" required />
+        <section id="quickstart">
+          <h2>Quickstart</h2>
+          <ol class="steps">
+            <li><b>Create an account</b> and generate an API key in your <a href="#">dashboard</a>.</li>
+            <li><b>Store the key</b> in an environment variable called <code>DATAFLOW_API_KEY</code>.</li>
+            <li><b>Send a request</b> to the chat completions endpoint.</li>
+          </ol>
+          <div class="code">
+            <div class="code-bar">
+              <div class="tabs" role="tablist" aria-label="Language">
+                <button role="tab" class="tab active" data-lang="curl" aria-selected="true">cURL</button>
+                <button role="tab" class="tab" data-lang="js" aria-selected="false">JavaScript</button>
+                <button role="tab" class="tab" data-lang="py" aria-selected="false">Python</button>
+              </div>
+              <button class="copy" data-copy="#qs-code">Copy</button>
             </div>
+            <pre id="qs-code" tabindex="0"><code></code></pre>
+          </div>
+          <p class="note">Run requests from your server, never from browser code. Anyone can read a key that ships in front-end JavaScript.</p>
+        </section>
+
+        <section id="auth">
+          <h2>Authentication</h2>
+          <p>Send your key as a bearer token in the <code>Authorization</code> header of every request.</p>
+          <div class="code"><div class="code-bar"><span>Header</span><button class="copy" data-copy="#auth-code">Copy</button></div><pre id="auth-code"><code>Authorization: Bearer YOUR_API_KEY</code></pre></div>
+          <ul class="checks">
+            <li>Keep keys in environment variables or a secrets manager, never in Git.</li>
+            <li>Use a separate key for each app so you can revoke one without breaking the rest.</li>
+            <li>Rotate a key straight away if it appears in a repo, log or screenshot.</li>
+          </ul>
+        </section>
+
+        <section id="models">
+          <header class="section-header left"><h2>Models</h2><p>Filter, compare and pick the right model. Use the model ID in your requests.</p></header>
+          <div class="chips" id="model-filters" role="group" aria-label="Filter models"></div>
+          <div class="cards" id="cards"></div>
+          <div class="table-wrap">
+            <table class="tbl" id="model-table">
+              <thead><tr>
+                <th data-sort="name" tabindex="0">Model</th><th data-sort="provider" tabindex="0">Provider</th><th data-sort="type" tabindex="0">Type</th>
+                <th data-sort="in" tabindex="0">Input / 1K</th><th data-sort="out" tabindex="0">Output / 1K</th><th>Model ID</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="fine">Prices are example rates. Edit them in the <code>MODELS</code> list in <code>api.js</code> to match your real pricing.</p>
+        </section>
+
+        <section id="playground">
+          <h2>Playground</h2>
+          <p>Build a request and copy it. The JSON updates as you type.</p>
+          <div class="pg">
+            <div class="pg-form">
+              <div class="form-field"><label for="pg-model">Model</label><select id="pg-model"></select></div>
+              <div class="form-field"><label for="pg-prompt">Prompt</label><textarea id="pg-prompt" rows="4">Explain what an API gateway does in two sentences.</textarea></div>
+              <div class="form-row">
+                <div class="form-field"><label for="pg-temp">Temperature: <span id="pg-temp-v">0.7</span></label><input type="range" id="pg-temp" min="0" max="2" step="0.1" value="0.7" /></div>
+                <div class="form-field"><label for="pg-max">Max tokens</label><input type="number" id="pg-max" min="1" max="8192" value="256" /></div>
+              </div>
+              <div class="form-field"><label for="pg-key">API key <small>(only needed to send, never stored)</small></label><input type="password" id="pg-key" autocomplete="off" placeholder="sk-..." /></div>
+              <div class="pg-actions">
+                <button class="btn btn-secondary" type="button" id="pg-copy-curl">Copy as cURL</button>
+                <button class="btn btn-primary" type="button" id="pg-send">Send request</button>
+              </div>
+            </div>
+            <div class="pg-out">
+              <div class="code"><div class="code-bar"><span>Request body</span><button class="copy" data-copy="#pg-body">Copy</button></div><pre id="pg-body"><code></code></pre></div>
+              <div class="code"><div class="code-bar"><span>Response</span><span id="pg-time" class="fine"></span></div><pre id="pg-resp" aria-live="polite"><code>Press Send to see the response.</code></pre></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="endpoints">
+          <h2>Endpoints</h2>
+          <p>Base URL: <code id="base-url"></code></p>
+          <details open class="ep"><summary><span class="m post">POST</span><code>/chat/completions</code><em>Generate a response</em></summary>
+            <table class="tbl"><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+              <tr><td><code>model</code> *</td><td>string</td><td>Model ID, for example <code>gpt-4-turbo</code>.</td></tr>
+              <tr><td><code>messages</code> *</td><td>array</td><td>List of <code>{role, content}</code> objects. Roles: <code>system</code>, <code>user</code>, <code>assistant</code>.</td></tr>
+              <tr><td><code>temperature</code></td><td>number</td><td>0 to 2. Lower is more focused. Default 1.</td></tr>
+              <tr><td><code>max_tokens</code></td><td>integer</td><td>Maximum tokens to generate.</td></tr>
+              <tr><td><code>stream</code></td><td>boolean</td><td>Send the response as server-sent events.</td></tr>
+            </tbody></table>
+            <div class="code"><div class="code-bar"><span>Example response</span><button class="copy" data-copy="#resp-ex">Copy</button></div><pre id="resp-ex"><code>{
+  "id": "req_8f2a1c",
+  "model": "gpt-4-turbo",
+  "choices": [{
+    "index": 0,
+    "message": { "role": "assistant", "content": "An API gateway ..." },
+    "finish_reason": "stop"
+  }],
+  "usage": { "prompt_tokens": 18, "completion_tokens": 42, "total_tokens": 60 }
+}</code></pre></div>
+          </details>
+          <details class="ep"><summary><span class="m get">GET</span><code>/models</code><em>List available models</em></summary><p>Returns every model ID your key can use, with its provider and type.</p></details>
+          <details class="ep"><summary><span class="m get">GET</span><code>/usage</code><em>Check your usage</em></summary><p>Returns tokens used and cost for the current billing period.</p></details>
+          <p class="fine">These endpoints are an example layout. Change them to match your real API.</p>
+        </section>
+
+        <section id="errors">
+          <h2>Errors</h2>
+          <p>Errors return a JSON body with an <code>error.message</code> you can show or log.</p>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+            <tr><td><code>400</code></td><td>Bad request</td><td>Check the JSON and required fields.</td></tr>
+            <tr><td><code>401</code></td><td>Invalid or missing key</td><td>Check the Authorization header and that the key is active.</td></tr>
+            <tr><td><code>403</code></td><td>Not allowed</td><td>Your plan or key does not include this model.</td></tr>
+            <tr><td><code>404</code></td><td>Not found</td><td>Check the endpoint path and model ID.</td></tr>
+            <tr><td><code>429</code></td><td>Rate limit reached</td><td>Wait for <code>Retry-After</code> seconds, then retry with backoff.</td></tr>
+            <tr><td><code>500</code></td><td>Server error</td><td>Retry after a short delay. Contact support if it continues.</td></tr>
+            <tr><td><code>503</code></td><td>Provider unavailable</td><td>Retry, or fall back to another model.</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section id="limits">
+          <h2>Rate limits</h2>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Plan</th><th>Requests / minute</th><th>Tokens / minute</th></tr></thead><tbody>
+            <tr><td>Free</td><td>20</td><td>40,000</td></tr>
+            <tr><td>Pro</td><td>300</td><td>1,000,000</td></tr>
+            <tr><td>Enterprise</td><td colspan="2">Custom. <a href="/contact.html">Contact sales</a>.</td></tr>
+          </tbody></table></div>
+          <p>Every response includes <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code> headers. On a <code>429</code>, wait for the <code>Retry-After</code> value and retry with exponential backoff.</p>
+          <p class="fine">Example limits. Replace with your real plans.</p>
+        </section>
+
+        <section id="pricing">
+          <h2>Cost calculator</h2>
+          <p>Estimate your monthly bill before you build.</p>
+          <div class="calc">
+            <div class="form-field"><label for="c-model">Model</label><select id="c-model"></select></div>
             <div class="form-row">
-              <div class="form-field">
-                <label for="rate">Rate: <span id="rate-value">1</span></label>
-                <input type="range" id="rate" min="0.5" max="2" value="1" step="0.1" />
-              </div>
-              <div class="form-field">
-                <label for="pitch">Pitch: <span id="pitch-value">1</span></label>
-                <input type="range" id="pitch" min="0" max="2" value="1" step="0.1" />
-              </div>
+              <div class="form-field"><label for="c-in">Input tokens per request</label><input type="number" id="c-in" min="0" value="500" /></div>
+              <div class="form-field"><label for="c-out">Output tokens per request</label><input type="number" id="c-out" min="0" value="300" /></div>
             </div>
-            <div class="form-field">
-              <label for="voiceSelect">Voice</label>
-              <select id="voiceSelect"></select>
+            <div class="form-field"><label for="c-req">Requests per day</label><input type="number" id="c-req" min="0" value="1000" /></div>
+            <div class="calc-out">
+              <div><span>Per request</span><strong id="r-one">$0</strong></div>
+              <div><span>Per day</span><strong id="r-day">$0</strong></div>
+              <div><span>Per month (30 days)</span><strong id="r-month">$0</strong></div>
             </div>
-            <button type="submit" class="btn btn-primary">▶ Play</button>
-          </form>
-        </div>
-      </div>
-    </section>
+          </div>
+        </section>
 
-    <!-- FEATURES -->
-    <section class="features-section" id="docs">
-      <header class="section-header">
-        <h2>Enterprise Integration Platform</h2>
-        <p>Advanced features for managing and scaling your AI API integrations</p>
-      </header>
+        <section id="demos" class="specialized">
+          <header class="section-header left"><h2>Browser AI demos</h2><p>These run in your browser with built-in speech features. No API key needed.</p></header>
+          <div class="demo-grid">
+            <div class="demo-card" id="speech-recognition">
+              <h3>Speech Color Changer</h3>
+              <p>Click the button and say a color to change the preview panel below.</p>
+              <button id="start-btn" class="btn btn-primary" type="button">🎤 Start Listening</button>
+              <div class="hints" id="hints"></div>
+              <div class="color-preview" id="color-preview"><span class="preview-label">Color preview</span></div>
+              <p class="output" id="recognition-output" aria-live="polite">Press the button to begin…</p>
+            </div>
+            <div class="demo-card" id="speech-synthesis">
+              <h3>Speech Synthesizer</h3>
+              <p>Enter some text and press Play to hear it aloud.</p>
+              <form id="tts-form">
+                <div class="form-field"><label for="tts-input">Text to speak</label><input type="text" id="tts-input" placeholder="Type something here…" required /></div>
+                <div class="form-row">
+                  <div class="form-field"><label for="rate">Rate: <span id="rate-value">1</span></label><input type="range" id="rate" min="0.5" max="2" value="1" step="0.1" /></div>
+                  <div class="form-field"><label for="pitch">Pitch: <span id="pitch-value">1</span></label><input type="range" id="pitch" min="0" max="2" value="1" step="0.1" /></div>
+                </div>
+                <div class="form-field"><label for="voiceSelect">Voice</label><select id="voiceSelect"></select></div>
+                <button type="submit" class="btn btn-primary">▶ Play</button>
+              </form>
+            </div>
+          </div>
+        </section>
 
-      <div class="features">
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
-          </svg>
-          <h3>Unified API Gateway</h3>
-          <p>Single endpoint to access all AI models with consistent formatting.</p>
-          <ul>
-            <li>Rate limiting</li>
-            <li>Authentication</li>
-            <li>Request routing</li>
-            <li>Response caching</li>
-          </ul>
-        </div>
-        <div class="feature">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
-          </svg>
-          <h3>Real-time Processing</h3>
-          <p>Stream processing for real-time AI inference and data analysis.</p>
-          <ul>
-            <li>WebSocket connections</li>
-            <li>Server-sent events</li>
-            <li>Batch processing</li>
-            <li>Queue management</li>
-          </ul>
-        </div>
+        <section id="faq">
+          <h2>FAQ</h2>
+          <details class="ep"><summary>Do I need separate accounts with each provider?</summary><p>No. One DataFlow key gives you access to every model on the list.</p></details>
+          <details class="ep"><summary>How am I billed?</summary><p>You pay per token, with input and output priced separately. Use the calculator above to estimate it.</p></details>
+          <details class="ep"><summary>Is my data used to train models?</summary><p>State your real policy here. Most teams want a clear yes or no before they integrate.</p></details>
+          <details class="ep"><summary>What happens if a provider goes down?</summary><p>Requests return a <code>503</code>. Retry, or fall back to a different model in your code.</p></details>
+          <details class="ep"><summary>Can I stream responses?</summary><p>Yes. Set <code>"stream": true</code> and read the server-sent events.</p></details>
+          <p class="cta">Still stuck? <a href="/contact.html">Talk to us</a>.</p>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="brand-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
-            <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
-            <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
-          </svg>
-          <span>DataFlow AI</span>
-        </div>
+        <div class="brand-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg><span>DataFlow AI</span></div>
         <p>Empowering creatives with AI-driven data intelligence. Transform how you collect, analyze, and leverage data for creative success.</p>
-        <div class="socials">
-          <a href="#" aria-label="Twitter">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
-          </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="#" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          </a>
-        </div>
       </div>
-
-      <div class="footer-col">
-        <h4>Product</h4>
-        <ul>
-          <li><a href="#">Features</a></li>
-          <li><a href="#">Pricing</a></li>
-          <li><a href="#">Changelog</a></li>
-          <li><a href="#">API Documentation</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </div>
+      <div class="footer-col"><h4>Docs</h4><ul><li><a href="#quickstart">Quickstart</a></li><li><a href="#endpoints">Endpoints</a></li><li><a href="#errors">Errors</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="/home.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© 2024 DataFlow AI. All rights reserved.</p>
-      <div class="footer-legal">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-      </div>
-    </div>
+    <div class="footer-bottom"><p>© <span id="year"></span> DataFlow AI. All rights reserved.</p></div>
   </footer>
 
+  <button id="to-top" class="to-top" aria-label="Back to top" hidden>↑</button>
+  <div id="toast" class="toast" role="status"></div>
   <script src="api.js"></script>
 </body>
 </html>
