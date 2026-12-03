@@ -25,7 +25,7 @@
       <li><a href="/api.html" class="active">AI APIs</a></li>
       <li><a href="/contact.html">Contact</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><div></div><div></div><div></div></button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><div></div><div></div><div></div></button>
   </nav>
 
   <main>
@@ -95,8 +95,12 @@
           <div class="table-wrap">
             <table class="tbl" id="model-table">
               <thead><tr>
-                <th data-sort="name" tabindex="0">Model</th><th data-sort="provider" tabindex="0">Provider</th><th data-sort="type" tabindex="0">Type</th>
-                <th data-sort="in" tabindex="0">Input / 1K</th><th data-sort="out" tabindex="0">Output / 1K</th><th>Model ID</th>
+                <th data-sort="name" tabindex="0" role="button" aria-label="Sort by model name">Model</th>
+                <th data-sort="provider" tabindex="0" role="button" aria-label="Sort by provider">Provider</th>
+                <th data-sort="type" tabindex="0" role="button" aria-label="Sort by type">Type</th>
+                <th data-sort="in" tabindex="0" role="button" aria-label="Sort by input price">Input / 1K</th>
+                <th data-sort="out" tabindex="0" role="button" aria-label="Sort by output price">Output / 1K</th>
+                <th>Model ID</th>
               </tr></thead>
               <tbody></tbody>
             </table>
@@ -251,7 +255,7 @@
   </footer>
 
   <button id="to-top" class="to-top" aria-label="Back to top" hidden>↑</button>
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="api.js"></script>
 </body>
 </html>
